@@ -12,7 +12,7 @@ services:
     ports:
       - "5432:5432"
     volumes:
-      - ./init.sql:/docker-entrypoint-initdb.d/init.sql
+      - ./deployment_postgers/__init__.py:/docker-entrypoint-initdb.d/init.sql
     networks:
       - dem
   pgadmin:

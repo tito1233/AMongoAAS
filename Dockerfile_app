@@ -8,4 +8,4 @@ WORKDIR /postgres_python
 
 RUN pip install --no-cache-dir -r requirements.txt
 
-CMD ["python", "postgres.py"]
+ENTERYPOINT ["python", "postgres.py"]
