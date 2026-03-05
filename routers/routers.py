@@ -4,7 +4,7 @@ from routers.create_deployment_funcs import check_min_username_length, check_if_
 
 router = APIRouter(prefix="/deployments")
 
-@router.post("/deployments")
+@router.post("/")
 def create_deployments(name_of_db:str, username:str):
     check_min_username_length(username)
     check_if_username_has_number(username)
