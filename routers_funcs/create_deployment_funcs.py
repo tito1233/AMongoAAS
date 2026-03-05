@@ -1,4 +1,4 @@
-from fastapi import APIRouter, HTTPException
+from fastapi import  HTTPException
 from sqlalchemy.orm import Session
 import re
 from config import USERNAME_MIN_LENGTH,USERNAME_MIN_DIGITS
@@ -39,4 +39,5 @@ def save_deployment_to_db(db_name: str, username: str):
             session.refresh(new_dep)
             return new_dep.id
         except Exception:
+            session.rollback()
             raise HTTPException(status_code=500, detail="Database creation error")

@@ -29,13 +29,26 @@ services:
     networks:
       - dem
   app:
-    restart: unless-stopped
     build:
       context: .
       dockerfile: Dockerfile_app
     volumes:
-      - .:/postgres_python
+      - .:/app
+    working_dir: /app
+    environment:
+      - DB_HOST=postgres
+      - MONGO_HOST=mongodb
     depends_on:
       - postgres
+      - mongodb
+    networks:
+      - dem
+  mongodb:
+    image: mongo:latest
+    ports:
+      - "27017:27017"
+    environment:
+      MONGO_INITDB_ROOT_USERNAME: avishai
+      MONGO_INITDB_ROOT_PASSWORD: 12345
     networks:
       - dem

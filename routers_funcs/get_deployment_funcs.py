@@ -6,7 +6,7 @@ from deployment_postgers import engine
 from deployment_postgers.db_crator import TabledDeployment
 
 
-def find_deployment(deployment_id: uuid.uuid4()):
+def find_deployment(deployment_id: uuid.UUID):
     with Session(engine) as session:
         deployment = session.get(TabledDeployment, deployment_id)
         if not deployment:
