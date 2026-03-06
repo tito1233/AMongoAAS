@@ -1,10 +1,10 @@
 from pymongo import MongoClient
-import os
+
+from config import URI
+
 
 def create_mongo_db(db_name: str):
-    mongo_host = os.getenv("MONGO_HOST", "localhost")
-    uri = f"mongodb://avishai:12345@{mongo_host}:27017/?authSource=admin"
-    client = MongoClient(uri, serverSelectionTimeoutMS=5000)
+    client = MongoClient(URI)
     db = client[db_name]
     collection = db["avishai"]
     try:
